@@ -13,7 +13,9 @@ ENTRY = (
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 200, "entry must be 1-200 characters"
+    """Write ENTRY to entry.txt and echo it to stdout."""
+    if not 1 <= len(ENTRY) <= 200:
+        raise ValueError("entry must be 1-200 characters")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
