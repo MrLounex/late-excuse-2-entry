@@ -6,9 +6,20 @@ is visible in the run log too.
 """
 import os
 
-s = "Sorry I'm late: my GPS said 'recalculating' so many times I assumed it was having a crisis and stayed to support it emotionally."
-d = os.environ.get("OUTPUT_DIR", "/output")
-os.makedirs(d, exist_ok=True)
-with open(os.path.join(d, "entry.txt"), "w", encoding="utf-8") as f:
-    f.write(s + "\n")
-print(s)
+ENTRY = (
+    "Sorry I'm late: my GPS said 'recalculating' so many times I assumed "
+    "it was having a crisis and stayed to support it emotionally."
+)
+
+
+def main() -> None:
+    assert 1 <= len(ENTRY) <= 200, "entry must be 1-200 characters"
+    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(ENTRY + "\n")
+    print(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
